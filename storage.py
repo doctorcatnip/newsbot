@@ -75,3 +75,19 @@ def get_all_chat_ids() -> List[int]:
         for chat_id, chat_data in data.items()
         if chat_data.get("topics")
     ]
+
+
+def get_user_profile(chat_id: int) -> str:
+    """Returns the user's personal profile text for personalized DMs."""
+    data = _load_data()
+    return data.get(str(chat_id), {}).get("linkedin_profile", "")
+
+
+def set_user_profile(chat_id: int, profile: str) -> None:
+    """Saves the user's personal profile text."""
+    data = _load_data()
+    key = str(chat_id)
+    if key not in data:
+        data[key] = {"topics": []}
+    data[key]["linkedin_profile"] = profile.strip()
+    _save_data(data)
